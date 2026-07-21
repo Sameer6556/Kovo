@@ -1,16 +1,14 @@
 const https = require("https")
 
-// Sends an email through Brevo's transactional email API over HTTPS (port 443).
-// We use the API instead of SMTP because hosting platforms (e.g. Render) block
-// outbound SMTP ports, which made every email request hang.
+// Sends email through Brevo's transactional API over HTTPS (port 443), because
+// Render blocks outbound SMTP on every port (25 / 465 / 587 — all verified to
+// time out). For reliable inbox delivery, MAIL_USER must be on a domain you own
+// and that domain must be authenticated (SPF/DKIM) in Brevo.
 //
-// The public function signature is unchanged: mailSender(email, title, body).
+// Public signature unchanged: mailSender(email, title, body).
 const mailSender = (email, title, body) => {
   const payload = JSON.stringify({
-    sender: {
-      name: "Kovo",
-      email: process.env.MAIL_USER, // must be a verified sender in Brevo
-    },
+    sender: { name: "Kovo", email: process.env.MAIL_USER },
     to: [{ email }],
     subject: title,
     htmlContent: body,
@@ -43,16 +41,13 @@ const mailSender = (email, title, body) => {
         }
       })
     })
-
     req.on("error", (err) => {
       console.log("MAIL SEND ERROR:", err.message)
       reject(err)
     })
-
     req.on("timeout", () => {
       req.destroy(new Error("Brevo API request timed out"))
     })
-
     req.write(payload)
     req.end()
   })
