@@ -1,28 +1,32 @@
 const https = require("https")
 
-// Sends email through Brevo's transactional API over HTTPS (port 443), because
-// Render blocks outbound SMTP on every port (25 / 465 / 587 — all verified to
-// time out). For reliable inbox delivery, MAIL_USER must be on a domain you own
-// and that domain must be authenticated (SPF/DKIM) in Brevo.
+// Sends email through Promailer's HTTP API over HTTPS (port 443), so it works
+// on Render (which blocks SMTP). Promailer relays through the Gmail SMTP
+// connection configured in its dashboard — so Gmail is the real sender and
+// deliverability stays good.
+//
+// Required env: PROMAILER_API_KEY
+// Optional env: PROMAILER_SMTP_ID (route via a specific connection),
+//               MAIL_USER (the "from" address; defaults to the connection's).
 //
 // Public signature unchanged: mailSender(email, title, body).
 const mailSender = (email, title, body) => {
   const payload = JSON.stringify({
-    sender: { name: "Kovo", email: process.env.MAIL_USER },
-    to: [{ email }],
+    to: email,
     subject: title,
-    htmlContent: body,
+    html: body,
+    from: process.env.MAIL_USER, // omitted if undefined → uses connection default
+    smtpId: process.env.PROMAILER_SMTP_ID, // omitted if undefined → default connection
   })
 
   const options = {
-    hostname: "api.brevo.com",
-    path: "/v3/smtp/email",
+    hostname: "mailserver.automationlounge.com",
+    path: "/api/v1/messages/send",
     method: "POST",
     headers: {
-      "api-key": process.env.BREVO_API_KEY,
-      "content-type": "application/json",
-      accept: "application/json",
-      "content-length": Buffer.byteLength(payload),
+      Authorization: `Bearer ${process.env.PROMAILER_API_KEY}`,
+      "Content-Type": "application/json",
+      "Content-Length": Buffer.byteLength(payload),
     },
     timeout: 15000,
   }
@@ -33,11 +37,11 @@ const mailSender = (email, title, body) => {
       res.on("data", (chunk) => (data += chunk))
       res.on("end", () => {
         if (res.statusCode >= 200 && res.statusCode < 300) {
-          console.log("Email sent via Brevo:", data)
+          console.log("Email sent via Promailer:", data)
           resolve(JSON.parse(data || "{}"))
         } else {
           console.log("MAIL SEND ERROR:", res.statusCode, data)
-          reject(new Error(`Brevo API error ${res.statusCode}: ${data}`))
+          reject(new Error(`Promailer error ${res.statusCode}: ${data}`))
         }
       })
     })
@@ -46,7 +50,7 @@ const mailSender = (email, title, body) => {
       reject(err)
     })
     req.on("timeout", () => {
-      req.destroy(new Error("Brevo API request timed out"))
+      req.destroy(new Error("Promailer request timed out"))
     })
     req.write(payload)
     req.end()
