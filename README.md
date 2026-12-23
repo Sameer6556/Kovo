@@ -3,7 +3,7 @@
   <h1>Kovo</h1>
   <p><strong>A Modern, Full-Stack Ed-Tech Platform built for Scalability and Performance</strong></p>
   
-  <a href="https://kovo-s6556.vercel.app/"><strong>View Live Demo »</strong></a>
+  <a href="https://kovo-beta.vercel.app/"><strong>View Live Demo »</strong></a>
 </div>
 
 <br />
