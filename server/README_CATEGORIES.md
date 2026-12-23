@@ -10,7 +10,7 @@ This guide explains how to populate your Kovo database with course categories, w
 
 1. **Navigate to the server directory:**
    ```bash
-   cd d:\kovo\server
+   cd server
    ```
 
 2. **Run the seeding script:**

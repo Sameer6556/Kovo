@@ -3,7 +3,7 @@
   <h1>Kovo</h1>
   <p><strong>A course platform built with MongoDB, Express, React and Node.js.</strong></p>
   
-  <a href="https://kovo-s6556.vercel.app/"><strong>View Live Demo »</strong></a>
+  <a href="https://kovo-beta.vercel.app/"><strong>View Live Demo »</strong></a>
 </div>
 
 <br />
