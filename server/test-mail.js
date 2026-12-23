@@ -1,4 +1,4 @@
-// Quick check that your MAIL_ env variables actually send email.
+// Quick check that your mail settings in .env actually send email.
 // Usage:  node test-mail.js "you@example.com"
 require("dotenv").config()
 const mailSender = require("./utils/mailSender")
@@ -10,9 +10,9 @@ if (!to) {
   process.exit(1)
 }
 
-if (!process.env.MAIL_HOST || !process.env.MAIL_USER || !process.env.MAIL_PASS) {
+if (!process.env.PROMAILER_API_KEY) {
   console.log(
-    "Missing MAIL_HOST / MAIL_USER / MAIL_PASS in server/.env — set them first."
+    "Missing PROMAILER_API_KEY in server/.env. Set it first."
   )
   process.exit(1)
 }
