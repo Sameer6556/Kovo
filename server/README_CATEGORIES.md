@@ -39,7 +39,7 @@ This guide explains how to populate your Kovo database with course categories, w
 
 If you prefer to create categories manually or need to add custom categories:
 
-1. **Ensure you're logged in as an Admin user**
+1. **Ensure you're logged in as an Admin user** (you can't sign up as one, so set `accountType` to `Admin` in the database)
 
 2. **Make a POST request to:**
    ```

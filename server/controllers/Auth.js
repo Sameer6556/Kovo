@@ -37,6 +37,13 @@ exports.signup = async (req, res) => {
         message: "Please fill in all the required fields.",
       })
     }
+    // Nobody gets to sign up as an admin
+    if (!["Student", "Instructor"].includes(accountType)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please sign up as a student or an instructor.",
+      })
+    }
     // Check if password and confirm password match
     if (password !== confirmPassword) {
       return res.status(400).json({
@@ -74,10 +81,6 @@ exports.signup = async (req, res) => {
     // Hash the password
     const hashedPassword = await bcrypt.hash(password, 10)
 
-    // Create the user
-    let approved = ""
-    approved === "Instructor" ? (approved = false) : (approved = true)
-
     // Create the Additional Profile For User
     const profileDetails = await Profile.create({
       gender: null,
@@ -92,7 +95,6 @@ exports.signup = async (req, res) => {
       contactNumber,
       password: hashedPassword,
       accountType: accountType,
-      approved: approved,
       additionalDetails: profileDetails._id,
       image: "",
     })
@@ -144,7 +146,7 @@ exports.login = async (req, res) => {
     // Generate JWT token and Compare Password
     if (await bcrypt.compare(password, user.password)) {
       const token = jwt.sign(
-        { email: user.email, id: user._id, role: user.role },
+        { email: user.email, id: user._id },
         process.env.JWT_SECRET,
         {
           expiresIn: "24h",

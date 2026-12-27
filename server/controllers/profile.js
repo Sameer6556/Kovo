@@ -68,6 +68,13 @@ exports.deleteAccount = async (req, res) => {
         message: "User not found",
       })
     }
+    // Otherwise their courses stay up with no instructor
+    if (await Course.exists({ instructor: id })) {
+      return res.status(400).json({
+        success: false,
+        message: "Please delete your courses before your account",
+      })
+    }
     // Delete Assosiated Profile with the User
     await Profile.findByIdAndDelete({
       _id: new mongoose.Types.ObjectId(user.additionalDetails),
@@ -79,13 +86,13 @@ exports.deleteAccount = async (req, res) => {
         { new: true }
       )
     }
+    await CourseProgress.deleteMany({ userId: id })
     // Now Delete User
     await User.findByIdAndDelete({ _id: id })
     res.status(200).json({
       success: true,
       message: "User deleted successfully",
     })
-    await CourseProgress.deleteMany({ userId: id })
   } catch (error) {
     console.log(error)
     res
