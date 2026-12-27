@@ -44,6 +44,7 @@ export async function BuyCourse(
       toast.error(
         "Razorpay SDK failed to load. Check your Internet Connection."
       )
+      toast.dismiss(toastId)
       return
     }
 

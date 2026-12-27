@@ -26,6 +26,7 @@ const coursesSchema = new mongoose.Schema({
   ],
   price: {
     type: Number,
+    min: 0,
   },
   thumbnail: {
     type: String,
