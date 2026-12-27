@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./public/kovo-logo.png" alt="Kovo Logo" width="200"/>
   <h1>Kovo</h1>
-  <p><strong>A Modern, Full-Stack Ed-Tech Platform built for Scalability and Performance</strong></p>
+  <p><strong>A course platform built with MongoDB, Express, React and Node.js.</strong></p>
   
   <a href="https://kovo-s6556.vercel.app/"><strong>View Live Demo »</strong></a>
 </div>
