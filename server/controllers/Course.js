@@ -156,6 +156,8 @@ exports.editCourse = async (req, res) => {
       course.thumbnail = thumbnailImage.secure_url
     }
 
+    const oldCategory = course.category
+
     // An instructor can change these, but not things like the owner or the enrolled students
     const editableFields = [
       "courseName",
@@ -180,6 +182,16 @@ exports.editCourse = async (req, res) => {
     }
 
     await course.save()
+
+    // The catalog reads courses from the category, so move it there too
+    if (String(oldCategory) !== String(course.category)) {
+      await Category.findByIdAndUpdate(oldCategory, {
+        $pull: { courses: course._id },
+      })
+      await Category.findByIdAndUpdate(course.category, {
+        $addToSet: { courses: course._id },
+      })
+    }
 
     const updatedCourse = await Course.findOne({
       _id: courseId,

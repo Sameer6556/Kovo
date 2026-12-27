@@ -8,6 +8,13 @@ exports.createRating = async (req, res) => {
     const userId = req.user.id
     const { rating, review, courseId } = req.body
 
+    if (!(rating >= 1 && rating <= 5)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please give a rating from 1 to 5",
+      })
+    }
+
     // Check if the user is enrolled in the course
 
     const courseDetails = await Course.findOne({
