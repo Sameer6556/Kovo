@@ -36,7 +36,7 @@ app.use(
 	fileUpload({
 		useTempFiles: true,
 		tempFileDir: "/tmp/",
-		limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB, enough for a lecture
+		limits: { fileSize: 100 * 1024 * 1024, files: 1 }, // 100 MB, enough for a lecture
 		abortOnLimit: true,
 	})
 );

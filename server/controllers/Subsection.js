@@ -2,7 +2,7 @@
 const Section = require("../models/Section")
 const SubSection = require("../models/Subsection")
 const CourseProgress = require("../models/CourseProgress")
-const { uploadImageToCloudinary } = require("../utils/imageUploader")
+const { uploadVideoToCloudinary } = require("../utils/imageUploader")
 
 // Create a new sub-section for a given section
 exports.createSubSection = async (req, res) => {
@@ -19,7 +19,7 @@ exports.createSubSection = async (req, res) => {
     }
 
     // Upload the video file to Cloudinary
-    const uploadDetails = await uploadImageToCloudinary(
+    const uploadDetails = await uploadVideoToCloudinary(
       video,
       process.env.FOLDER_NAME
     )
@@ -72,7 +72,7 @@ exports.updateSubSection = async (req, res) => {
     }
     if (req.files && req.files.video !== undefined) {
       const video = req.files.video
-      const uploadDetails = await uploadImageToCloudinary(
+      const uploadDetails = await uploadVideoToCloudinary(
         video,
         process.env.FOLDER_NAME
       )
