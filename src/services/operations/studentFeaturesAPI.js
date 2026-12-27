@@ -9,7 +9,6 @@ import { studentEndpoints } from "../apis"
 const {
   COURSE_PAYMENT_API,
   COURSE_VERIFY_API,
-  SEND_PAYMENT_SUCCESS_EMAIL_API,
 } = studentEndpoints
 
 // Load the Razorpay SDK from the CDN
@@ -88,7 +87,6 @@ export async function BuyCourse(
         email: user_details.email,
       },
       handler: function (response) {
-        sendPaymentSuccessEmail(response, orderResponse.data.data.amount, token)
         verifyPayment({ ...response, courses }, token, navigate, dispatch)
       },
     }
@@ -130,24 +128,4 @@ async function verifyPayment(bodyData, token, navigate, dispatch) {
   }
   toast.dismiss(toastId)
   dispatch(setPaymentLoading(false))
-}
-
-// Send the Payment Success Email
-async function sendPaymentSuccessEmail(response, amount, token) {
-  try {
-    await apiConnector(
-      "POST",
-      SEND_PAYMENT_SUCCESS_EMAIL_API,
-      {
-        orderId: response.razorpay_order_id,
-        paymentId: response.razorpay_payment_id,
-        amount,
-      },
-      {
-        Authorization: `Bearer ${token}`,
-      }
-    )
-  } catch (error) {
-    console.log("PAYMENT SUCCESS EMAIL ERROR............", error)
-  }
 }

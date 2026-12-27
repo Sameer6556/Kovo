@@ -69,7 +69,12 @@ exports.capturePayment = async (req, res) => {
     // Initiate the payment using Razorpay
     const paymentResponse = await instance.orders.create(options)
     // Remember what this order is for, so we don't have to trust the browser later
-    await Order.create({ orderId: paymentResponse.id, user: userId, courses })
+    await Order.create({
+      orderId: paymentResponse.id,
+      user: userId,
+      courses,
+      amount,
+    })
     res.json({
       success: true,
       data: paymentResponse,
@@ -120,7 +125,13 @@ exports.verifyPayment = async (req, res) => {
       return res.status(200).json({ success: false, message: "Payment Failed" })
     }
 
-    await enrollStudents(order.courses, userId)
+    // The same payment can be sent again, but it only counts once
+    if (!order.paymentId) {
+      await enrollStudents(order.courses, userId)
+      order.paymentId = razorpay_payment_id
+      await order.save()
+      await sendReceipt(order)
+    }
     return res.status(200).json({ success: true, message: "Payment Verified" })
   } catch (error) {
     console.log(error)
@@ -130,37 +141,23 @@ exports.verifyPayment = async (req, res) => {
   }
 }
 
-// Send Payment Success Email
-exports.sendPaymentSuccessEmail = async (req, res) => {
-  const { orderId, paymentId, amount } = req.body
-
-  const userId = req.user.id
-
-  if (!orderId || !paymentId || !amount || !userId) {
-    return res
-      .status(400)
-      .json({ success: false, message: "Please provide all the details" })
-  }
-
+// Email the student what they paid, from the order we saved
+const sendReceipt = async (order) => {
   try {
-    const enrolledStudent = await User.findById(userId)
-
+    const student = await User.findById(order.user)
     await mailSender(
-      enrolledStudent.email,
+      student.email,
       `Payment Received`,
       paymentSuccessEmail(
-        `${enrolledStudent.firstName} ${enrolledStudent.lastName}`,
-        amount / 100,
-        orderId,
-        paymentId
+        `${student.firstName} ${student.lastName}`,
+        order.amount / 100,
+        order.orderId,
+        order.paymentId
       )
     )
-    return res.status(200).json({ success: true, message: "Email sent" })
   } catch (error) {
-    console.log("error in sending mail", error)
-    return res
-      .status(400)
-      .json({ success: false, message: "Could not send email" })
+    // They've paid and they're enrolled, so this isn't worth failing for
+    console.log("Could not send the receipt", error.message)
   }
 }
 

@@ -14,6 +14,8 @@ const orderSchema = new mongoose.Schema({
       ref: "Course",
     },
   ],
+  amount: { type: Number }, // in paise
+  paymentId: { type: String }, // set once it's paid
   createdAt: { type: Date, default: Date.now },
 })
 
