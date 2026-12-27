@@ -20,7 +20,8 @@ exports.limitByEmail = (max) =>
   rateLimit({
     windowMs: 15 * 60 * 1000,
     max,
-    keyGenerator: (req) => String(req.body.email).toLowerCase(),
+    // The User model trims emails, so " a@b.com" has to count as "a@b.com" here too
+    keyGenerator: (req) => String(req.body.email).trim().toLowerCase(),
     message: {
       success: false,
       message: "Too many tries. Please wait 15 minutes.",
