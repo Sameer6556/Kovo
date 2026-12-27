@@ -9,10 +9,7 @@ const verifyCategories = async () => {
     try {
         console.log("🔄 Connecting to MongoDB...");
 
-        await mongoose.connect(MONGODB_URL, {
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
-        });
+        await mongoose.connect(MONGODB_URL);
 
         console.log("✅ Connected to MongoDB successfully!\n");
 

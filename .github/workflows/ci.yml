@@ -24,6 +24,10 @@ jobs:
 
   server:
     runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        ports: ["27017:27017"]
     defaults:
       run:
         working-directory: server
@@ -38,5 +42,14 @@ jobs:
           find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
           for f in user profile Course Payments Contact; do node -e "require('./routes/$f')"; done
         env:
+          RAZORPAY_KEY: test
+          RAZORPAY_SECRET: test
+      - name: The server starts and reads from a real database
+        run: |
+          node utils/seedCategories.js
+          node index.js &
+          curl -sf --retry 10 --retry-delay 1 --retry-connrefused http://localhost:4000/api/v1/course/showAllCategories | grep "Web Development"
+        env:
+          MONGODB_URL: mongodb://localhost:27017/kovo
           RAZORPAY_KEY: test
           RAZORPAY_SECRET: test
