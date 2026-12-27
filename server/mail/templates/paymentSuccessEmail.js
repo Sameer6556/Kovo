@@ -1,3 +1,5 @@
+const escapeHtml = require("../../utils/escapeHtml")
+
 exports.paymentSuccessEmail = (name, amount, orderId, paymentId) => {
     return `<!DOCTYPE html>
     <html>
@@ -70,10 +72,10 @@ exports.paymentSuccessEmail = (name, amount, orderId, paymentId) => {
             <a href="${process.env.FRONTEND_URL || "http://localhost:3000"}"><img src="https://res.cloudinary.com/dmy5taog4/image/upload/Profile/kovo-logo.png" alt="Kovo" width="120" style="display:block;border:0;outline:none;text-decoration:none;"></a>
             <div class="message">Course Payment Confirmation</div>
             <div class="body">
-                <p>Dear ${name},</p>
-                <p>We have received a payment of <span class='highlight'>₹${amount}</span></p>.
-                <p>Your Payment ID is <b>${paymentId}</b></p>
-                <p>Your Order ID is <b>${orderId}</b></p>
+                <p>Dear ${escapeHtml(name)},</p>
+                <p>We have received a payment of <span class='highlight'>₹${escapeHtml(amount)}</span></p>.
+                <p>Your Payment ID is <b>${escapeHtml(paymentId)}</b></p>
+                <p>Your Order ID is <b>${escapeHtml(orderId)}</b></p>
             </div>
             <div class="support">If you have any questions or need assistance, please feel free to reach out to us at <a
                     href="mailto:info@kovo.com">info@kovo.com</a>. We are here to help!</div>

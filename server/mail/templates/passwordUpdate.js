@@ -1,3 +1,5 @@
+const escapeHtml = require("../../utils/escapeHtml")
+
 exports.passwordUpdated = (email, name) => {
     return `<!DOCTYPE html>
     <html>
@@ -58,8 +60,8 @@ exports.passwordUpdated = (email, name) => {
             <a href="${process.env.FRONTEND_URL || "http://localhost:3000"}"><img src="https://res.cloudinary.com/dmy5taog4/image/upload/Profile/kovo-logo.png" alt="Kovo" width="120" style="display:block;border:0;outline:none;text-decoration:none;"></a>
             <div class="message">Password Update Confirmation</div>
             <div class="body">
-                <p>Hey ${name},</p>
-                <p>Your password has been successfully updated for the email <span class="highlight">${email}</span>.
+                <p>Hey ${escapeHtml(name)},</p>
+                <p>Your password has been successfully updated for the email <span class="highlight">${escapeHtml(email)}</span>.
                 </p>
                 <p>If you did not request this password change, please contact us immediately to secure your account.</p>
             </div>

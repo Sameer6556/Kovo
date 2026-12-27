@@ -38,7 +38,11 @@ const mailSender = (email, title, body) => {
       res.on("end", () => {
         if (res.statusCode >= 200 && res.statusCode < 300) {
           console.log("Email sent via Promailer:", data)
-          resolve(JSON.parse(data || "{}"))
+          try {
+            resolve(JSON.parse(data || "{}"))
+          } catch {
+            resolve({}) // it was sent, the reply just isn't json
+          }
         } else {
           console.log("MAIL SEND ERROR:", res.statusCode, data)
           reject(new Error(`Promailer error ${res.statusCode}: ${data}`))

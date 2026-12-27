@@ -1,3 +1,5 @@
+const escapeHtml = require("../../utils/escapeHtml")
+
 exports.contactUsEmail = (
     email,
     firstname,
@@ -77,14 +79,14 @@ exports.contactUsEmail = (
           <a href="${process.env.FRONTEND_URL || "http://localhost:3000"}"><img src="https://res.cloudinary.com/dmy5taog4/image/upload/Profile/kovo-logo.png" alt="Kovo" width="120" style="display:block;border:0;outline:none;text-decoration:none;"></a>
           <div class="message">Contact Form Confirmation</div>
           <div class="body">
-              <p>Dear ${firstname} ${lastname},</p>
+              <p>Dear ${escapeHtml(firstname)} ${escapeHtml(lastname)},</p>
               <p>Thank you for contacting us. We have received your message and will respond to you as soon as possible.
               </p>
               <p>Here are the details you provided:</p>
-              <p>Name: ${firstname} ${lastname}</p>
-              <p>Email: ${email}</p>
-              <p>Phone Number: ${phoneNo}</p>
-              <p>Message: ${message}</p>
+              <p>Name: ${escapeHtml(firstname)} ${escapeHtml(lastname)}</p>
+              <p>Email: ${escapeHtml(email)}</p>
+              <p>Phone Number: ${escapeHtml(phoneNo)}</p>
+              <p>Message: ${escapeHtml(message)}</p>
               <p>We appreciate your interest and will get back to you shortly. </p>
           </div>
           <div class="support">If you have any further questions or need immediate assistance, please feel free to reach

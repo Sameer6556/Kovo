@@ -1,3 +1,5 @@
+const escapeHtml = require("../../utils/escapeHtml")
+
 exports.courseEnrollmentEmail = (courseName, name) => {
     return `<!DOCTYPE html>
   <html>
@@ -70,8 +72,8 @@ exports.courseEnrollmentEmail = (courseName, name) => {
           <a href="${process.env.FRONTEND_URL || "http://localhost:3000"}"><img src="https://res.cloudinary.com/dmy5taog4/image/upload/Profile/kovo-logo.png" alt="Kovo" width="120" style="display:block;border:0;outline:none;text-decoration:none;"></a>
           <div class="message">Course Registration Confirmation</div>
           <div class="body">
-              <p>Dear ${name},</p>
-              <p>You have successfully registered for the course <span class="highlight">"${courseName}"</span>. We
+              <p>Dear ${escapeHtml(name)},</p>
+              <p>You have successfully registered for the course <span class="highlight">"${escapeHtml(courseName)}"</span>. We
                   are excited to have you as a participant!</p>
               <p>Please log in to your learning dashboard to access the course materials and start your learning journey.
               </p>
