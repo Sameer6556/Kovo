@@ -1,5 +1,6 @@
 // Importing necessary modules and packages
 const express = require("express");
+const fs = require("fs");
 const app = express();
 const userRoutes = require("./routes/user");
 const profileRoutes = require("./routes/profile");
@@ -29,15 +30,25 @@ app.use(cookieParser());
 app.use(
 	cors({
 		origin: "*",
-		credentials: true,
 	})
 );
 app.use(
 	fileUpload({
 		useTempFiles: true,
 		tempFileDir: "/tmp/",
+		limits: { fileSize: 100 * 1024 * 1024 }, // 100 MB, enough for a lecture
+		abortOnLimit: true,
 	})
 );
+// Uploads wait in /tmp, so delete them when the request is over
+app.use((req, res, next) => {
+	res.on("close", () => {
+		Object.values(req.files || {})
+			.flat()
+			.forEach((file) => fs.unlink(file.tempFilePath, () => {}));
+	});
+	next();
+});
 app.use(blockOperators);
 
 // Connecting to cloudinary
