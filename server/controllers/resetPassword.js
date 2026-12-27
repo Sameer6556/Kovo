@@ -14,7 +14,7 @@ exports.resetPasswordToken = async (req, res) => {
     }
     const token = crypto.randomBytes(20).toString("hex")
 
-    const updatedDetails = await User.findOneAndUpdate(
+    await User.findOneAndUpdate(
       { email: email },
       {
         token: token,
@@ -22,7 +22,6 @@ exports.resetPasswordToken = async (req, res) => {
       },
       { new: true }
     )
-    console.log("DETAILS", updatedDetails)
 
     // const url = `http://localhost:3000/update-password/${token}`
     const url = `${process.env.FRONTEND_URL || "http://localhost:3000"}/update-password/${token}`
