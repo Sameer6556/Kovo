@@ -391,6 +391,16 @@ exports.getFullCourseDetails = async (req, res) => {
       })
     }
 
+    // Only enrolled students and the course's own instructor get the videos
+    const isEnrolled = courseDetails.studentsEnroled.includes(userId)
+    const isOwner = courseDetails.instructor?._id.toString() === userId
+    if (!isEnrolled && !isOwner) {
+      return res.status(403).json({
+        success: false,
+        message: "You are not enrolled in this course",
+      })
+    }
+
     // if (courseDetails.status === "Draft") {
     //   return res.status(403).json({
     //     success: false,
