@@ -29,7 +29,7 @@ exports.resetPasswordToken = async (req, res) => {
     await mailSender(
       email,
       "Password Reset",
-      `Your Link for email verification is ${url}. Please click this url to reset your password.`
+      `Click this link to reset your password: ${url}. It works once, for the next hour.`
     )
 
     res.json({
