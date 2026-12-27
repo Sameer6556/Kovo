@@ -13,8 +13,8 @@
 	"author": "Sameer Singh",
 	"license": "ISC",
 	"dependencies": {
-		"bcrypt": "^5.1.0",
-		"cloudinary": "^1.36.4",
+		"bcrypt": "^6.0.0",
+		"cloudinary": "^2.12.1",
 		"cookie-parser": "^1.4.6",
 		"cors": "^2.8.5",
 		"dotenv": "^16.0.3",
@@ -22,9 +22,11 @@
 		"express-fileupload": "^1.4.0",
 		"express-rate-limit": "^7.5.0",
 		"jsonwebtoken": "^9.0.0",
-		"mongoose": "^7.0.3",
-		"nodemon": "^2.0.22",
+		"mongoose": "^9.13.6",
 		"otp-generator": "^4.0.1",
 		"razorpay": "^2.8.6"
+	},
+	"devDependencies": {
+		"nodemon": "3.1.11"
 	}
 }

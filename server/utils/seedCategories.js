@@ -70,10 +70,7 @@ const seedCategories = async () => {
         console.log("🔄 Connecting to MongoDB...");
 
         // Connect to MongoDB
-        await mongoose.connect(MONGODB_URL, {
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
-        });
+        await mongoose.connect(MONGODB_URL);
 
         console.log("✅ Connected to MongoDB successfully!");
 

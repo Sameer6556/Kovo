@@ -55,7 +55,7 @@ Integrated Cloudinary for optimized image and video hosting, ensuring fast load 
 ## Local Development Setup
 
 ### Prerequisites
-- Node.js (v16+)
+- Node.js (v20.19+)
 - MongoDB Database (Local or Atlas)
 - Cloudinary Account
 - Razorpay Developer Account
