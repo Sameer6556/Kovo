@@ -1,5 +1,6 @@
 const Profile = require("../models/Profile")
 const CourseProgress = require("../models/CourseProgress")
+const RatingAndReview = require("../models/RatingandReview")
 
 const Course = require("../models/Course")
 const User = require("../models/User")
@@ -86,6 +87,13 @@ exports.deleteAccount = async (req, res) => {
       )
     }
     await CourseProgress.deleteMany({ userId: id })
+
+    // Delete their reviews, or the home page shows them without a name
+    const reviews = await RatingAndReview.find({ user: id })
+    const theirs = { ratingAndReviews: { $in: reviews.map((r) => r._id) } }
+    await Course.updateMany(theirs, { $pull: theirs })
+    await RatingAndReview.deleteMany({ user: id })
+
     // Now Delete User
     await User.findByIdAndDelete({ _id: id })
     res.status(200).json({

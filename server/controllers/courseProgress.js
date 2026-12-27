@@ -1,6 +1,4 @@
-const mongoose = require("mongoose")
 const Section = require("../models/Section")
-const SubSection = require("../models/Subsection")
 const CourseProgress = require("../models/CourseProgress")
 const Course = require("../models/Course")
 
@@ -9,9 +7,12 @@ exports.updateCourseProgress = async (req, res) => {
   const userId = req.user.id
 
   try {
-    // Check if the subsection is valid
-    const subsection = await SubSection.findById(subsectionId)
-    if (!subsection) {
+    // Check that the lecture is part of this course
+    const section = await Section.findOne({ subSection: subsectionId })
+    const course =
+      section &&
+      (await Course.findOne({ _id: courseId, courseContent: section._id }))
+    if (!course) {
       return res.status(404).json({ error: "Invalid subsection" })
     }
 

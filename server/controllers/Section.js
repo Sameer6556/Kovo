@@ -1,6 +1,7 @@
 const Section = require("../models/Section")
 const Course = require("../models/Course")
 const SubSection = require("../models/Subsection")
+const CourseProgress = require("../models/CourseProgress")
 // CREATE a new section
 exports.createSection = async (req, res) => {
   try {
@@ -102,6 +103,10 @@ exports.deleteSection = async (req, res) => {
     }
     // Delete the associated subsections
     await SubSection.deleteMany({ _id: { $in: section.subSection } })
+
+    // Don't count them as watched anymore, or progress can go over 100%
+    const watched = { completedVideos: { $in: section.subSection } }
+    await CourseProgress.updateMany(watched, { $pull: watched })
 
     await Section.findByIdAndDelete(sectionId)
 

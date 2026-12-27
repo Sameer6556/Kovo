@@ -1,6 +1,7 @@
 // Import necessary modules
 const Section = require("../models/Section")
 const SubSection = require("../models/Subsection")
+const CourseProgress = require("../models/CourseProgress")
 const { uploadImageToCloudinary } = require("../utils/imageUploader")
 
 // Create a new sub-section for a given section
@@ -118,6 +119,10 @@ exports.deleteSubSection = async (req, res) => {
         .status(404)
         .json({ success: false, message: "SubSection not found" })
     }
+
+    // Don't count it as watched anymore, or progress can go over 100%
+    const watched = { completedVideos: subSection._id }
+    await CourseProgress.updateMany(watched, { $pull: watched })
 
     // find updated section and return it
     const updatedSection = await Section.findById(sectionId).populate(

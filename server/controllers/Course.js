@@ -5,6 +5,7 @@ const SubSection = require("../models/Subsection")
 const User = require("../models/User")
 const { uploadImageToCloudinary } = require("../utils/imageUploader")
 const CourseProgress = require("../models/CourseProgress")
+const RatingAndReview = require("../models/RatingandReview")
 const { convertSecondsToDuration } = require("../utils/secToDuration")
 
 // What anyone can see about an instructor
@@ -413,13 +414,14 @@ exports.deleteCourse = async (req, res) => {
       return res.status(404).json({ message: "Course not found" })
     }
 
-    // Unenroll students from the course
-    const studentsEnrolled = course.studentsEnroled
-    for (const studentId of studentsEnrolled) {
-      await User.findByIdAndUpdate(studentId, {
-        $pull: { courses: courseId },
-      })
-    }
+    // Take it off the students' and the instructor's lists, and out of the catalog
+    const inList = { courses: course._id }
+    await User.updateMany(inList, { $pull: inList })
+    await Category.updateMany(inList, { $pull: inList })
+
+    // Delete its reviews and everyone's progress in it
+    await RatingAndReview.deleteMany({ course: course._id })
+    await CourseProgress.deleteMany({ courseID: course._id })
 
     // Delete sections and sub-sections
     const courseSections = course.courseContent
