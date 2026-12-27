@@ -57,7 +57,9 @@ exports.resetPassword = async (req, res) => {
         message: "Password and Confirm Password Does not Match",
       })
     }
-    const userDetails = await User.findOne({ token: token })
+    const userDetails = await User.findOne({ token: token }).select(
+      "+resetPasswordExpires"
+    )
     if (!userDetails) {
       return res.json({
         success: false,
