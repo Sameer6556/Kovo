@@ -65,6 +65,15 @@ export async function BuyCourse(
     }
     console.log("PAYMENT RESPONSE FROM BACKEND............", orderResponse.data)
 
+    // Free courses have nothing to pay, so they're enrolled already
+    if (orderResponse.data.free) {
+      toast.success("You are Added to the course")
+      navigate("/dashboard/enrolled-courses")
+      dispatch(resetCart())
+      toast.dismiss(toastId)
+      return
+    }
+
     // Opening the Razorpay SDK
     const options = {
       key: process.env.REACT_APP_RAZORPAY_KEY,

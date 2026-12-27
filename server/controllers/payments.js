@@ -50,13 +50,22 @@ exports.capturePayment = async (req, res) => {
     }
   }
 
+  // Razorpay only takes whole paise, and 19.99 * 100 is 1998.9999999999998
+  const amount = Math.round(total_amount * 100)
+
   const options = {
-    amount: total_amount * 100,
+    amount,
     currency: "INR",
     receipt: Math.random(Date.now()).toString(),
   }
 
   try {
+    // There's nothing to pay for free courses, and Razorpay refuses an amount of 0
+    if (amount === 0) {
+      await enrollStudents(courses, userId)
+      return res.json({ success: true, free: true, message: "Enrolled" })
+    }
+
     // Initiate the payment using Razorpay
     const paymentResponse = await instance.orders.create(options)
     // Remember what this order is for, so we don't have to trust the browser later
