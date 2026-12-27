@@ -153,8 +153,20 @@ exports.editCourse = async (req, res) => {
       course.thumbnail = thumbnailImage.secure_url
     }
 
+    // An instructor can change these, but not things like the owner or the enrolled students
+    const editableFields = [
+      "courseName",
+      "courseDescription",
+      "whatYouWillLearn",
+      "price",
+      "tag",
+      "category",
+      "status",
+      "instructions",
+    ]
+
     // Update only the fields that are present in the request body
-    for (const key in updates) {
+    for (const key of editableFields) {
       if (updates.hasOwnProperty(key)) {
         if (key === "tag" || key === "instructions") {
           course[key] = JSON.parse(updates[key])

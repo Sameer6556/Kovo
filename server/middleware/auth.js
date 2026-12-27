@@ -2,6 +2,8 @@
 const jwt = require("jsonwebtoken");
 const dotenv = require("dotenv");
 const User = require("../models/User");
+const Course = require("../models/Course");
+const Section = require("../models/Section");
 // Configuring dotenv to load environment variables from .env file
 dotenv.config();
 
@@ -94,5 +96,49 @@ exports.isInstructor = async (req, res, next) => {
 		return res
 			.status(500)
 			.json({ success: false, message: `User Role Can't be Verified` });
+	}
+};
+// Only the instructor who made a course can change it
+exports.isCourseOwner = async (req, res, next) => {
+	try {
+		const { courseId, sectionId, subSectionId } = req.body;
+
+		// Lecture requests only send the section, so find the course through it
+		const course = courseId
+			? await Course.findById(courseId)
+			: await Course.findOne({ courseContent: sectionId });
+
+		if (!course) {
+			return res
+				.status(404)
+				.json({ success: false, message: "Course not found" });
+		}
+
+		if (course.instructor.toString() !== req.user.id) {
+			return res.status(403).json({
+				success: false,
+				message: "You can only change your own courses",
+			});
+		}
+
+		// The section and lecture have to be from this course too
+		if (sectionId && !course.courseContent.includes(sectionId)) {
+			return res
+				.status(404)
+				.json({ success: false, message: "Section not found" });
+		}
+		if (subSectionId) {
+			const section = await Section.findById(sectionId);
+			if (!section?.subSection.includes(subSectionId)) {
+				return res
+					.status(404)
+					.json({ success: false, message: "SubSection not found" });
+			}
+		}
+		next();
+	} catch (error) {
+		return res
+			.status(500)
+			.json({ success: false, message: `Course Owner Can't be Verified` });
 	}
 };

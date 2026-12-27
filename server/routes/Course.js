@@ -49,7 +49,13 @@ const {
   getProgressPercentage,
 } = require("../controllers/courseProgress")
 // Importing Middlewares
-const { auth, isInstructor, isStudent, isAdmin } = require("../middleware/auth")
+const {
+  auth,
+  isInstructor,
+  isStudent,
+  isAdmin,
+  isCourseOwner,
+} = require("../middleware/auth")
 
 // ********************************************************************************************************
 //                                      Course routes
@@ -58,19 +64,19 @@ const { auth, isInstructor, isStudent, isAdmin } = require("../middleware/auth")
 // Courses can Only be Created by Instructors
 router.post("/createCourse", auth, isInstructor, createCourse)
 // Edit Course routes
-router.post("/editCourse", auth, isInstructor, editCourse)
+router.post("/editCourse", auth, isInstructor, isCourseOwner, editCourse)
 //Add a Section to a Course
-router.post("/addSection", auth, isInstructor, createSection)
+router.post("/addSection", auth, isInstructor, isCourseOwner, createSection)
 // Update a Section
-router.post("/updateSection", auth, isInstructor, updateSection)
+router.post("/updateSection", auth, isInstructor, isCourseOwner, updateSection)
 // Delete a Section
-router.post("/deleteSection", auth, isInstructor, deleteSection)
+router.post("/deleteSection", auth, isInstructor, isCourseOwner, deleteSection)
 // Edit Sub Section
-router.post("/updateSubSection", auth, isInstructor, updateSubSection)
+router.post("/updateSubSection", auth, isInstructor, isCourseOwner, updateSubSection)
 // Delete Sub Section
-router.post("/deleteSubSection", auth, isInstructor, deleteSubSection)
+router.post("/deleteSubSection", auth, isInstructor, isCourseOwner, deleteSubSection)
 // Add a Sub Section to a Section
-router.post("/addSubSection", auth, isInstructor, createSubSection)
+router.post("/addSubSection", auth, isInstructor, isCourseOwner, createSubSection)
 // Get all Courses Under a Specific Instructor
 router.get("/getInstructorCourses", auth, isInstructor, getInstructorCourses)
 // Get all Registered Courses
@@ -84,7 +90,7 @@ router.post("/updateCourseProgress", auth, isStudent, updateCourseProgress)
 // To get Course Progress
 // router.post("/getProgressPercentage", auth, isStudent, getProgressPercentage)
 // Delete a Course
-router.delete("/deleteCourse", deleteCourse)
+router.delete("/deleteCourse", auth, isInstructor, isCourseOwner, deleteCourse)
 
 // ********************************************************************************************************
 //                                      Category routes (Only by Admin)
