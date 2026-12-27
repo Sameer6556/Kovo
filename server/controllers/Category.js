@@ -29,7 +29,8 @@ exports.createCategory = async (req, res) => {
 
 exports.showAllCategories = async (req, res) => {
   try {
-    const allCategorys = await Category.find()
+    // Not the courses, or it would give away the ids of drafts
+    const allCategorys = await Category.find({}, "name description")
     res.status(200).json({
       success: true,
       data: allCategorys,
