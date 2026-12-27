@@ -32,7 +32,7 @@ Kovo is built on the **MERN** stack, leveraging modern tools for state managemen
 - **Authentication:** JSON Web Tokens (JWT) & bcrypt
 - **Media Storage:** Cloudinary
 - **Payment Gateway:** Razorpay
-- **Email Delivery:** Nodemailer (SMTP) / Promailer.xyz HTTP API
+- **Email Delivery:** Promailer HTTP API
 
 ---
 
@@ -48,7 +48,7 @@ Unlike basic CRUD apps, Kovo handles deeply nested data relationships (Courses -
 Leveraged Redux Toolkit for global state management (e.g., Shopping Cart, User Authentication). By syncing Redux state with `localStorage`, the application maintains session persistence across hard refreshes, resulting in a significantly more stable and premium user experience.
 
 ### 4. Media & Payment Integration
-Integrated Cloudinary for optimized image and video hosting, ensuring fast load times for course content. Integrated Razorpay for secure, end-to-end checkout flows with webhook verification to confirm payment signatures.
+Integrated Cloudinary for optimized image and video hosting, ensuring fast load times for course content. Integrated Razorpay for checkout. The server checks the signature of every payment, then enrolls the student only in the courses saved with that order.
 
 ---
 
