@@ -11,7 +11,7 @@ import CodeBlocks from "../components/core/HomePage/CodeBlocks"
 import ExploreMore from "../components/core/HomePage/ExploreMore"
 import HighlightText from "../components/core/HomePage/HighlightText"
 import InstructorSection from "../components/core/HomePage/InstructorSection"
-import LearningLanguageSection from "../components/core/HomePage/LearningLanguageSection"
+import FeaturesSection from "../components/core/HomePage/FeaturesSection"
 import TimelineSection from "../components/core/HomePage/Timeline"
 
 function Home() {
@@ -27,9 +27,8 @@ function Home() {
               <HighlightText text={"coding skills"} />
             </h1>
             <p className="max-w-xl text-[17px] leading-7 text-richblack-300">
-              Go from curious to career-ready — learn at your own pace with
-              hands-on projects, real-world practice, and feedback from
-              instructors who've done the work.
+              Learn at your own pace with video lectures, and see your progress
+              as you finish each one.
             </p>
             <div className="flex flex-row gap-4">
               <CTAButton active={true} linkto={"/signup"}>
@@ -54,7 +53,7 @@ function Home() {
               </span>
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-caribbeangreen-200"></span>
-                Learn from experts
+                Progress tracking
               </span>
             </div>
           </div>
@@ -87,7 +86,7 @@ function Home() {
               </div>
             }
             subheading={
-              "Our courses are designed and taught by industry experts who have years of experience in coding and are passionate about sharing their knowledge with you."
+              "Pick a course, watch the lectures, and mark each one as done when you finish it."
             }
             ctabtn1={{
               btnText: "Try it Yourself",
@@ -180,8 +179,8 @@ function Home() {
           {/* Timeline Section - Section 2 */}
           <TimelineSection />
 
-          {/* Learning Language Section - Section 3 */}
-          <LearningLanguageSection />
+          {/* Features Section - Section 3 */}
+          <FeaturesSection />
         </div>
       </div>
 

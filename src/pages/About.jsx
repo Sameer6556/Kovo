@@ -20,10 +20,9 @@ const About = () => {
             Driving Innovation in Online Education for a
             <HighlightText text={"Brighter Future"} />
             <p className="mx-auto mt-3 text-center text-base font-medium text-richblack-300 lg:w-[95%]">
-              Kovo is at the forefront of driving innovation in online
-              education. We're passionate about creating a brighter future by
-              offering cutting-edge courses, leveraging emerging technologies,
-              and nurturing a vibrant learning community.
+              Kovo is a course platform with video lessons, payments and
+              progress tracking. Instructors create the courses, and students
+              learn at their own pace.
             </p>
           </header>
           <div className="sm:h-[70px] lg:h-[150px]"></div>
@@ -47,30 +46,23 @@ const About = () => {
           <div className="flex flex-col items-center gap-10 lg:flex-row justify-between">
             <div className="my-24 flex lg:w-[50%] flex-col gap-10">
               <h1 className="text-4xl font-semibold text-richblack-5 lg:w-[70%] ">
-                Our Founding Story
+                The Story Behind Kovo
               </h1>
               <p className="text-base font-medium text-richblack-300 lg:w-[95%]">
-                Our e-learning platform was born out of a shared vision and
-                passion for transforming education. It all began with a group of
-                educators, technologists, and lifelong learners who recognized
-                the need for accessible, flexible, and high-quality learning
-                opportunities in a rapidly evolving digital world.
+                Kovo is a personal project. I built it in 2026 as a complete
+                course platform, from sign-up and payments to the video player.
               </p>
               <p className="text-base font-medium text-richblack-300 lg:w-[95%]">
-                As experienced educators ourselves, we witnessed firsthand the
-                limitations and challenges of traditional education systems. We
-                believed that education should not be confined to the walls of a
-                classroom or restricted by geographical boundaries. We
-                envisioned a platform that could bridge these gaps and empower
-                individuals from all walks of life to unlock their full
-                potential.
+                Instructors create a course, add sections and lectures, and
+                publish it when it's ready. Students join it, watch at their own
+                pace, and can leave a review.
               </p>
             </div>
 
             <div>
               <img
                 src={FoundingStory}
-                alt="Kovo's founding story"
+                alt="People working together at a table"
                 className="rounded-2xl border border-richblack-700 object-cover shadow-card"
               />
             </div>
@@ -81,12 +73,8 @@ const About = () => {
                 Our Vision
               </h1>
               <p className="text-base font-medium text-richblack-300 lg:w-[95%]">
-                With this vision in mind, we set out on a journey to create an
-                e-learning platform that would revolutionize the way people
-                learn. Our team of dedicated experts worked tirelessly to
-                develop a robust and intuitive platform that combines
-                cutting-edge technology with engaging content, fostering a
-                dynamic and interactive learning experience.
+                Learning online should be simple. You find a course, join it, and
+                always know how much you've finished and what's left.
               </p>
             </div>
             <div className="my-24 flex lg:w-[40%] flex-col gap-10">
@@ -94,7 +82,8 @@ const About = () => {
               Our Mission
               </h1>
               <p className="text-base font-medium text-richblack-300 lg:w-[95%]">
-              Our mission goes beyond just delivering courses online. We wanted to create a vibrant community of learners, where individuals can connect, collaborate, and learn from one another. We believe that knowledge thrives in an environment of sharing and dialogue, and we foster this spirit of collaboration through forums, live sessions, and networking opportunities.
+                To give instructors an easy way to share what they know, and to
+                give students one place for their courses and their progress.
               </p>
             </div>
           </div>

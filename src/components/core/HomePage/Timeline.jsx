@@ -9,7 +9,7 @@ const TimeLine = [
     {
       Logo: Logo1,
       Heading: "Leadership",
-      Description: "Fully committed to the success company",
+      Description: "Fully committed to your success",
     },
     {
       Logo: Logo2,
@@ -19,7 +19,7 @@ const TimeLine = [
     {
       Logo: Logo3,
       Heading: "Flexibility",
-      Description: "The ability to switch is an important skills",
+      Description: "The ability to switch is an important skill",
     },
     {
       Logo: Logo4,
@@ -59,17 +59,17 @@ const TimelineSection = () => {
           <div className="absolute z-10 lg:left-[50%] lg:bottom-0 lg:translate-x-[-50%] lg:translate-y-[50%] bg-caribbeangreen-700 flex lg:flex-row flex-col text-white uppercase py-5 gap-4 lg:gap-0 lg:py-10 rounded-xl shadow-card">
             {/* Section 1 */}
             <div className="flex gap-5 items-center lg:border-r border-caribbeangreen-300 px-7 lg:px-14">
-              <h1 className="text-3xl font-bold w-[75px]">10</h1>
-              <h1 className="text-caribbeangreen-300 text-sm w-[75px]">
-                Years experiences
+              <h1 className="text-3xl font-bold">Learn</h1>
+              <h1 className="text-caribbeangreen-300 text-sm w-[90px]">
+                at your own pace
               </h1>
             </div>
 
             {/* Section 2 */}
             <div className="flex gap-5 items-center lg:px-14 px-7">
-              <h1 className="text-3xl font-bold w-[75px]">250</h1>
-              <h1 className="text-caribbeangreen-300 text-sm w-[75px]">
-                types of courses
+              <h1 className="text-3xl font-bold">Track</h1>
+              <h1 className="text-caribbeangreen-300 text-sm w-[90px]">
+                your progress
               </h1>
             </div>
             <div></div>
