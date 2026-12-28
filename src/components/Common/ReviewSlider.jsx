@@ -102,9 +102,14 @@ function ReviewSlider() {
       <h2 className="mt-8 text-center text-3xl font-semibold tracking-tight lg:text-4xl">
         {hasRealReviews ? "Loved by learners" : "Sample reviews"}
       </h2>
-      <div className="mx-auto my-[40px] h-[184px] max-w-maxContentTab lg:max-w-maxContent">
+      <div className="mx-auto my-[40px] h-[224px] max-w-maxContentTab lg:max-w-maxContent">
         <Swiper
-          slidesPerView={4}
+          slidesPerView={1}
+          breakpoints={{
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+            1280: { slidesPerView: 4 },
+          }}
           spaceBetween={25}
           loop={true}
           freeMode={true}
@@ -118,7 +123,7 @@ function ReviewSlider() {
           {displayReviews.map((review, i) => {
             return (
               <SwiperSlide key={i}>
-                <div className="flex h-[160px] flex-col gap-3 rounded-2xl border border-richblack-700 bg-richblack-800 p-4 text-[14px] text-richblack-25">
+                <div className="flex h-[200px] flex-col gap-3 rounded-2xl border border-richblack-700 bg-richblack-800 p-4 text-[14px] text-richblack-25">
                   <div className="flex items-center gap-4">
                     <img
                       src={
