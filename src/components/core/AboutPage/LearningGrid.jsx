@@ -22,25 +22,25 @@ const LearningGridArray = [
     order: 2,
     heading: "Our Learning Methods",
     description:
-      "Kovo partners with more than 275+ leading universities and companies to bring",
+      "Courses are split into sections and video lectures, so you can take them one at a time.",
   },
   {
     order: 3,
-    heading: "Certification",
+    heading: "Track Your Progress",
     description:
-      "Kovo partners with more than 275+ leading universities and companies to bring",
+      "Mark a lecture as done and see how much of the course you've finished.",
   },
   {
     order: 4,
-    heading: `Rating "Auto-grading"`,
+    heading: "Ratings and Reviews",
     description:
-      "Kovo partners with more than 275+ leading universities and companies to bring",
+      "Once you've joined a course, you can rate it and leave a review.",
   },
   {
     order: 5,
     heading: "Ready to Work",
     description:
-      "Kovo partners with more than 275+ leading universities and companies to bring",
+      "Learn skills you can use in your own projects.",
   },
 ];
 
