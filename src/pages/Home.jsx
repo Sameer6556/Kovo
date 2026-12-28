@@ -190,7 +190,7 @@ function Home() {
         {/* Become a instructor section */}
         <InstructorSection />
 
-        {/* Reviews from Other Learners — auto-hides when there are none */}
+        {/* Reviews, or samples until there are real ones */}
         <ReviewSlider />
       </div>
 
