@@ -8,7 +8,7 @@ const LearningGridArray = [
     heading: "World-Class Learning for",
     highliteText: "Anyone, Anywhere",
     description:
-      "Kovo partners with more than 275+ leading universities and companies to bring flexible, affordable, job-relevant online learning to individuals and organizations worldwide.",
+      "Kovo is a place to learn online, at your own pace.",
     BtnText: "Learn More",
     BtnLink: "/",
   },
@@ -16,7 +16,7 @@ const LearningGridArray = [
     order: 1,
     heading: "Curriculum Based on Industry Needs",
     description:
-      "Save time and money! The Belajar curriculum is made to be easier to understand and in line with industry needs.",
+      "Save time and money! The Kovo curriculum is made to be easier to understand and in line with industry needs.",
   },
   {
     order: 2,

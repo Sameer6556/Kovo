@@ -18,8 +18,7 @@ const InstructorSection = () => {
             <HighlightText text={"instructor"} />
           </h2>
           <p className="w-[90%] text-[16px] leading-7 text-richblack-300">
-            Instructors from around the world teach millions of students on
-            Kovo. We provide the tools and skills to teach what you love.
+            We provide the tools and skills to teach what you love.
           </p>
           <div className="w-fit">
             <CTAButton active={true} linkto={"/signup"}>
